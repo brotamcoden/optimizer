@@ -69,7 +69,13 @@ echo.
 
 REM 4. Icon generieren falls nicht vorhanden
 echo [4/6] Pruefe App-Icon...
-if not exist "%APP_DIR%\assets\icons\tweak_control.ico" "%PYTHON_EXE%" %PYTHON_ARGS% "%APP_DIR%\assets\icons\generate_icon.py"
+if not exist "%APP_DIR%\assets\icons" mkdir "%APP_DIR%\assets\icons"
+if not exist "%APP_DIR%\assets\icons\tweak_control.ico" (
+    "%PYTHON_EXE%" %PYTHON_ARGS% "%APP_DIR%\assets\icons\generate_icon.py"
+)
+if not exist "%APP_DIR%\assets\icons\tweak_control.ico" (
+    echo [HINWEIS] Icon konnte nicht generiert werden - Build laeuft ohne Icon weiter.
+)
 
 set "ICON_ARG="
 if exist "%APP_DIR%\assets\icons\tweak_control.ico" set ICON_ARG=--icon="%APP_DIR%\assets\icons\tweak_control.ico"
