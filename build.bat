@@ -57,7 +57,7 @@ if %errorlevel% neq 0 goto :pip_failed
 echo.
 
 REM 3. Native Visual Studio C Animation DLL bauen (optional, falls MSVC installiert)
-echo [3/6] Pruefe Visual Studio C-Animation-Engine (tc_anim.dll)...
+echo [3/6] Pruefe Visual Studio C-Animations-Engine (tc_anim.dll)...
 if not exist "%APP_DIR%\native_c\build_native_c.bat" goto :skip_native_c
 pushd "%APP_DIR%\native_c"
 call "%APP_DIR%\native_c\build_native_c.bat"
@@ -92,7 +92,6 @@ echo [6/6] Erstelle Standalone-EXE im Ordner dist\ ...
     --hidden-import PIL ^
     --hidden-import PIL.Image ^
     --add-data "assets;assets" ^
-    --add-data "web_ui;web_ui" ^
     --add-data "modules;modules" ^
     --add-data "native_c;native_c" ^
     %ICON_ARG% ^

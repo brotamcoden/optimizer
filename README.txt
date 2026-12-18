@@ -34,7 +34,9 @@ Enthaltene Bereiche:
 - Windows 10 oder Windows 11 (64-Bit empfohlen)
 - Fuer direkten Start per Python: Python 3.10 oder neuer (mit "Add to PATH")
 - Fuer die fertige EXE (nach build.bat): Kein Python auf dem Ziel-PC noetig!
-- Microsoft Edge WebView2 Runtime fuer die OVERRIDE-Oberflaeche.
+- Microsoft Edge WebView2 Runtime wird NICHT mehr benoetigt: die App ist jetzt
+  komplett in einem einzigen nativen Fenster (CustomTkinter) mit eingebauter
+  Splash-Animation beim Start. Es oeffnet sich kein zweites Fenster mehr.
 - Die App startet ohne Administratorrechte. Nur einzelne Systemfunktionen
   (z. B. HKLM-Grafikeinstellungen) weisen explizit auf Admin-Rechte hin.
 
@@ -44,21 +46,20 @@ Enthaltene Bereiche:
 2. Doppelklick auf "install_requirements.bat".
 3. In diesem Ordner starten: python Main.py
 
-Unter Windows rendert das Hauptfenster dieselbe React-Oberflaeche wie die
-Vorschau (Dateien im Ordner web_ui). Die Diagramme zeigen echte Messwerte
-aus der aktuellen Sitzung. Messwerte werden nicht auf die Festplatte geschrieben.
+Unter Windows startet die App direkt in einem nativen Fenster mit dunkler
+Titelleiste. Die Diagramme zeigen echte Messwerte aus der aktuellen Sitzung.
+Messwerte werden nicht auf die Festplatte geschrieben.
 Die vorhandenen Windows-Werkzeuge oeffnen sich bei Bedarf in eigenen Fenstern.
 "Jetzt optimieren" oeffnet FPS Boost, ohne Einstellungen automatisch anzuwenden.
-Falls WebView2 noch nicht installiert ist, zuerst die Microsoft Edge WebView2
-Evergreen Runtime installieren und die App danach neu starten.
-Als Alternative ohne WebView2: python Main.py --native-page potato_graphics
+Kein WebView2 und keine Sonderargumente mehr noetig: einfach python Main.py
 
 4. EIGENE WINDOWS-EXE & NATIVE C-ANIMATIONEN ERSTELLEN
 ------------------------------------------------------
-1. Optional (Legacy-DLL, fuer das neue Dashboard nicht erforderlich):
+1. Optional (empfohlen, fuer die Start-Animation in nativer Geschwindigkeit):
    Starte "native_c\build_native_c.bat" (oder oeffne "native_c\CMakeLists.txt"
    bzw. "native_c\TWEAK_CONTROL_Anim.vcxproj" in Visual Studio mit installierter
    Workload "Desktopentwicklung mit C++"). Dabei entsteht native_c\tc_anim.dll.
+   Ohne DLL laeuft die eingebaute Python-Animation automatisch als Fallback.
 2. Doppelklick auf "build.bat"
 3. Das Skript baut automatisch native_c\tc_anim.dll (sofern Visual Studio
    vorhanden), installiert alle Pakete aus requirements.txt und erstellt mit

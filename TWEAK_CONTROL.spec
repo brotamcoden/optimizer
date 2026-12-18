@@ -2,7 +2,7 @@
 from PyInstaller.utils.hooks import collect_submodules
 from PyInstaller.utils.hooks import collect_all
 
-datas = [('assets', 'assets'), ('web_ui', 'web_ui'), ('modules', 'modules'), ('native_c', 'native_c')]
+datas = [('assets', 'assets'), ('modules', 'modules'), ('native_c', 'native_c')]
 binaries = []
 hiddenimports = ['psutil', 'PIL', 'PIL.Image']
 hiddenimports += collect_submodules('modules')
